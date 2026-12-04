@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WEFORVIRAL - Social Media Marketing</title>
     
+    <!-- Favicon (Browser Tab Logo) -->
+    <link rel="icon" type="image/jpeg" href="WeForViral Logo.jpg">
+    <link rel="apple-touch-icon" href="WeForViral Logo.jpg">
+    <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-weight='900' font-size='56' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+    
     <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
@@ -75,9 +80,9 @@
         /* Glassmorphism Effect */
         .glass {
             background: rgba(17, 17, 17, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         /* Gradient Text */
@@ -94,7 +99,7 @@
         }
         .btn-hover-effect:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px -10px rgba(236, 72, 153, 0.5);
+            box-shadow: 0 10px 25px -8px rgba(236, 72, 153, 0.6);
         }
 
         /* Infinite Marquee Animation for Clients */
@@ -114,15 +119,23 @@
             mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
             -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
         }
+
+        /* Animation Delay Helpers */
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
     </style>
 </head>
 <body class="antialiased relative selection:bg-secondary selection:text-white">
 
     <!-- Background Glow Effects -->
     <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-[128px] opacity-30 animate-blob"></div>
-        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-secondary rounded-full mix-blend-multiply filter blur-[128px] opacity-30 animate-blob animation-delay-2000"></div>
-        <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-30 animate-blob animation-delay-4000"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary rounded-full mix-blend-screen filter blur-[130px] opacity-25 animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-secondary rounded-full mix-blend-screen filter blur-[130px] opacity-25 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-[130px] opacity-25 animate-blob animation-delay-4000"></div>
     </div>
 
     <!-- Navigation Bar -->
@@ -131,7 +144,7 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="#home" class="flex items-center gap-3">
+                    <a href="#home" class="flex items-center gap-3 group">
                         <img src="WeForViral Logo.jpg" onerror="this.style.display='none'" alt="WEFORVIRAL Logo" class="h-10 w-auto invert mix-blend-screen">
                         <span class="text-2xl font-bold tracking-tighter">
                             WEFOR<span class="text-gradient">VIRAL</span>
@@ -145,30 +158,28 @@
                     <a href="#services" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Services</a>
                     <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Projects</a>
                     <a href="#clients" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Clients</a>
-                    <a href="#feedbacks" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Testimonials</a>
                     <a href="#team" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Team</a>
                     <a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-medium text-sm btn-hover-effect">Contact Us</a>
                 </div>
 
                 <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
-                        <i class="fas fa-bars text-2xl"></i>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none transition-colors">
+                        <i id="mobile-menu-icon" class="fas fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass border-t border-gray-800 absolute w-full">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Home</a>
-                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Services</a>
-                <a href="#projects" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Projects</a>
-                <a href="#clients" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Clients</a>
-                <a href="#feedbacks" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Testimonials</a>
-                <a href="#team" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Team</a>
-                <a href="#contact" class="block px-3 py-2 text-base font-medium text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Contact Us</a>
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-gray-800 absolute w-full shadow-2xl">
+            <div class="px-4 pt-3 pb-5 space-y-2">
+                <a href="#home" class="block px-3 py-2.5 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors">Home</a>
+                <a href="#services" class="block px-3 py-2.5 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors">Services</a>
+                <a href="#projects" class="block px-3 py-2.5 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors">Projects</a>
+                <a href="#clients" class="block px-3 py-2.5 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors">Clients</a>
+                <a href="#team" class="block px-3 py-2.5 text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors">Team</a>
+                <a href="#contact" class="block px-4 py-3 mt-2 text-center rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold">Contact Us</a>
             </div>
         </div>
     </nav>
@@ -176,7 +187,7 @@
     <!-- Hero Section -->
     <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <span data-aos="fade-down" class="inline-block py-1 px-3 rounded-full bg-gray-800/50 border border-gray-700 text-sm text-gray-300 mb-6 backdrop-blur-sm">
+            <span data-aos="fade-down" class="inline-block py-1.5 px-4 rounded-full bg-gray-800/60 border border-gray-700/80 text-sm text-gray-300 mb-6 backdrop-blur-md">
                 <i class="fas fa-rocket text-secondary mr-2"></i> Sri Lanka's #1 Social Media Agency
             </span>
             <h1 data-aos="fade-up" data-aos-delay="100" class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
@@ -190,26 +201,26 @@
                 <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg btn-hover-effect flex items-center justify-center">
                     Get Started <i class="fas fa-arrow-right ml-2"></i>
                 </a>
-                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full glass text-white font-bold text-lg hover:bg-gray-800 transition-colors flex items-center justify-center">
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full glass text-white font-bold text-lg hover:bg-white/10 transition-colors flex items-center justify-center">
                     Learn More
                 </a>
             </div>
         </div>
         
         <!-- Floating Elements -->
-        <div class="absolute right-[10%] top-[30%] animate-float hidden lg:block">
-            <div class="glass p-4 rounded-2xl flex items-center gap-3">
+        <div class="absolute right-[8%] top-[28%] animate-float hidden lg:block">
+            <div class="glass p-4 rounded-2xl flex items-center gap-3 shadow-xl">
                 <div class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center text-pink-500">
                     <i class="fab fa-instagram text-2xl"></i>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-400">Reach</p>
+                    <p class="text-xs text-gray-400">Organic Reach</p>
                     <p class="font-bold text-lg">+1.2M</p>
                 </div>
             </div>
         </div>
-        <div class="absolute left-[10%] bottom-[20%] animate-float hidden lg:block" style="animation-delay: 1s;">
-            <div class="glass p-4 rounded-2xl flex items-center gap-3">
+        <div class="absolute left-[8%] bottom-[22%] animate-float hidden lg:block" style="animation-delay: 1.5s;">
+            <div class="glass p-4 rounded-2xl flex items-center gap-3 shadow-xl">
                 <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-500">
                     <i class="fab fa-facebook-f text-2xl"></i>
                 </div>
@@ -231,7 +242,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Service 1 -->
-                <div data-aos="fade-up" data-aos-delay="100" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 group">
+                <div data-aos="fade-up" data-aos-delay="100" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group border-t-2 border-primary">
                     <div class="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-share-nodes text-3xl text-primary"></i>
                     </div>
@@ -240,7 +251,7 @@
                 </div>
 
                 <!-- Service 2 -->
-                <div data-aos="fade-up" data-aos-delay="200" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 group border-t-2 border-secondary">
+                <div data-aos="fade-up" data-aos-delay="200" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group border-t-2 border-secondary">
                     <div class="w-16 h-16 rounded-2xl bg-secondary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-video text-3xl text-secondary"></i>
                     </div>
@@ -249,7 +260,7 @@
                 </div>
 
                 <!-- Service 3 -->
-                <div data-aos="fade-up" data-aos-delay="300" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 group">
+                <div data-aos="fade-up" data-aos-delay="300" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group border-t-2 border-blue-500">
                     <div class="w-16 h-16 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-bullseye text-3xl text-blue-500"></i>
                     </div>
@@ -258,7 +269,7 @@
                 </div>
 
                 <!-- Service 4 -->
-                <div data-aos="fade-up" data-aos-delay="400" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 group border-t-2 border-yellow-500">
+                <div data-aos="fade-up" data-aos-delay="400" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group border-t-2 border-yellow-500">
                     <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-music text-3xl text-yellow-500"></i>
                     </div>
@@ -267,7 +278,7 @@
                 </div>
 
                 <!-- Service 5 -->
-                <div data-aos="fade-up" data-aos-delay="500" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 group border-t-2 border-rose-500">
+                <div data-aos="fade-up" data-aos-delay="500" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group border-t-2 border-rose-500">
                     <div class="w-16 h-16 rounded-2xl bg-rose-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-bullhorn text-3xl text-rose-500"></i>
                     </div>
@@ -276,7 +287,7 @@
                 </div>
 
                 <!-- Service 6 -->
-                <div data-aos="fade-up" data-aos-delay="600" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 group border-t-2 border-teal-500">
+                <div data-aos="fade-up" data-aos-delay="600" class="glass p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group border-t-2 border-teal-500">
                     <div class="w-16 h-16 rounded-2xl bg-teal-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                         <i class="fas fa-ticket-alt text-3xl text-teal-500"></i>
                     </div>
@@ -295,304 +306,8 @@
         
         <!-- Horizontal Marquee Container -->
         <div data-aos="fade-up" class="relative w-full overflow-hidden marquee-mask py-4">
-            <div class="animate-marquee flex items-center gap-10 md:gap-14">
-                <!-- Original Set of 21 Clients -->
-                <!-- Client 1 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-primary transition-colors mb-3">
-                        <img src="Chanuka Mora.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=CM'" alt="Chanuka Mora" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Chanuka Mora</p>
-                </div>
-                <!-- Client 2 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-secondary transition-colors mb-3">
-                        <img src="Dimi3.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=D3'" alt="Dimi3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Dimi3</p>
-                </div>
-                <!-- Client 3 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-blue-500 transition-colors mb-3">
-                        <img src="Dinesh Gamage.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=DG'" alt="Dinesh Gamage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Dinesh Gamage</p>
-                </div>
-                <!-- Client 4 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-green-500 transition-colors mb-3">
-                        <img src="HotChocolate.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=HC'" alt="Hot Chocolate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Hot Chocolate</p>
-                </div>
-                <!-- Client 5 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-yellow-500 transition-colors mb-3">
-                        <img src="PraveenG.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=PG'" alt="Praveen G" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Praveen G</p>
-                </div>
-                <!-- Client 6 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-purple-500 transition-colors mb-3">
-                        <img src="RaviRoyster.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=RR'" alt="Ravi Royster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Ravi Royster</p>
-                </div>
-                <!-- Client 7 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-red-500 transition-colors mb-3">
-                        <img src="YakaCrew.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=YC'" alt="Yaka Crew" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Yaka Crew</p>
-                </div>
-                <!-- Client 8 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-primary transition-colors mb-3">
-                        <img src="Vinuja Tharuksha.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=VT'" alt="Vinuja Tharuksha" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Vinuja Tharuksha</p>
-                </div>
-                <!-- Client 9 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-secondary transition-colors mb-3">
-                        <img src="Tehan Perera.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=TP'" alt="Tehan Perera" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Tehan Perera</p>
-                </div>
-                <!-- Client 10 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-blue-500 transition-colors mb-3">
-                        <img src="Nilan Hettiarachchi.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=NH'" alt="Nilan Hettiarachchi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Nilan Hettiarachchi</p>
-                </div>
-                <!-- Client 11 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-green-500 transition-colors mb-3">
-                        <img src="Nisala Kavinda.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=NK'" alt="Nisala Kavinda" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Nisala Kavinda</p>
-                </div>
-                <!-- Client 12 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-yellow-500 transition-colors mb-3">
-                        <img src="Nadeemal Perera.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=NP'" alt="Nadeemal Perera" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Nadeemal Perera</p>
-                </div>
-                <!-- Client 13 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-pink-500 transition-colors mb-3">
-                        <img src="Falan Andrea.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=FA'" alt="Falan Andrea" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Falan Andrea</p>
-                </div>
-                <!-- Client 14 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-purple-500 transition-colors mb-3">
-                        <img src="Mihindu Ariyarathne.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=MA'" alt="Mihindu Ariyarathne" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Mihindu Ariyarathne</p>
-                </div>
-                <!-- Client 15 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-rose-500 transition-colors mb-3">
-                        <img src="Surenie.png" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=SU'" alt="Surenie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Surenie</p>
-                </div>
-                <!-- Client 16 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-teal-500 transition-colors mb-3">
-                        <img src="Romesh Sugathapala.png" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=RS'" alt="Romesh Sugathapala" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Romesh Sugathapala</p>
-                </div>
-                <!-- Client 17 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-indigo-500 transition-colors mb-3">
-                        <img src="Pasan Liyanage.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=PL'" alt="Pasan Liyanage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Pasan Liyanage</p>
-                </div>
-                <!-- Client 18 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-blue-400 transition-colors mb-3">
-                        <img src="Junior Crysto.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=JC'" alt="Junior Crysto" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Junior Crysto</p>
-                </div>
-                <!-- Client 19 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-amber-500 transition-colors mb-3">
-                        <img src="Shanilka Fernando.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=SF'" alt="Shanilka Fernando" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Shanilka Fernando</p>
-                </div>
-                <!-- Client 20 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-cyan-500 transition-colors mb-3">
-                        <img src="Pop Punk.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=PP'" alt="Pop Punk" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Pop Punk</p>
-                </div>
-                <!-- Client 21 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-pink-400 transition-colors mb-3">
-                        <img src="Shanika Arsecularatne.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=SA'" alt="Shanika Arsecularatne" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Shanika Arsecularatne</p>
-                </div>
-
-                <!-- Duplicated Set for Seamless Infinite Loop -->
-                <!-- Client 1 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-primary transition-colors mb-3">
-                        <img src="Chanuka Mora.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=CM'" alt="Chanuka Mora" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Chanuka Mora</p>
-                </div>
-                <!-- Client 2 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-secondary transition-colors mb-3">
-                        <img src="Dimi3.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=D3'" alt="Dimi3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Dimi3</p>
-                </div>
-                <!-- Client 3 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-blue-500 transition-colors mb-3">
-                        <img src="Dinesh Gamage.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=DG'" alt="Dinesh Gamage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Dinesh Gamage</p>
-                </div>
-                <!-- Client 4 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-green-500 transition-colors mb-3">
-                        <img src="HotChocolate.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=HC'" alt="Hot Chocolate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Hot Chocolate</p>
-                </div>
-                <!-- Client 5 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-yellow-500 transition-colors mb-3">
-                        <img src="PraveenG.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=PG'" alt="Praveen G" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Praveen G</p>
-                </div>
-                <!-- Client 6 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-purple-500 transition-colors mb-3">
-                        <img src="RaviRoyster.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=RR'" alt="Ravi Royster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Ravi Royster</p>
-                </div>
-                <!-- Client 7 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-red-500 transition-colors mb-3">
-                        <img src="YakaCrew.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=YC'" alt="Yaka Crew" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Yaka Crew</p>
-                </div>
-                <!-- Client 8 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-primary transition-colors mb-3">
-                        <img src="Vinuja Tharuksha.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=VT'" alt="Vinuja Tharuksha" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Vinuja Tharuksha</p>
-                </div>
-                <!-- Client 9 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-secondary transition-colors mb-3">
-                        <img src="Tehan Perera.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=TP'" alt="Tehan Perera" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Tehan Perera</p>
-                </div>
-                <!-- Client 10 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-blue-500 transition-colors mb-3">
-                        <img src="Nilan Hettiarachchi.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=NH'" alt="Nilan Hettiarachchi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Nilan Hettiarachchi</p>
-                </div>
-                <!-- Client 11 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-green-500 transition-colors mb-3">
-                        <img src="Nisala Kavinda.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=NK'" alt="Nisala Kavinda" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Nisala Kavinda</p>
-                </div>
-                <!-- Client 12 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-yellow-500 transition-colors mb-3">
-                        <img src="Nadeemal Perera.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=NP'" alt="Nadeemal Perera" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Nadeemal Perera</p>
-                </div>
-                <!-- Client 13 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-pink-500 transition-colors mb-3">
-                        <img src="Falan Andrea.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=FA'" alt="Falan Andrea" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Falan Andrea</p>
-                </div>
-                <!-- Client 14 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-purple-500 transition-colors mb-3">
-                        <img src="Mihindu Ariyarathne.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=MA'" alt="Mihindu Ariyarathne" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Mihindu Ariyarathne</p>
-                </div>
-                <!-- Client 15 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-rose-500 transition-colors mb-3">
-                        <img src="Surenie.png" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=SU'" alt="Surenie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Surenie</p>
-                </div>
-                <!-- Client 16 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-teal-500 transition-colors mb-3">
-                        <img src="Romesh Sugathapala.png" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=RS'" alt="Romesh Sugathapala" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Romesh Sugathapala</p>
-                </div>
-                <!-- Client 17 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-indigo-500 transition-colors mb-3">
-                        <img src="Pasan Liyanage.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=PL'" alt="Pasan Liyanage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Pasan Liyanage</p>
-                </div>
-                <!-- Client 18 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-blue-400 transition-colors mb-3">
-                        <img src="Junior Crysto.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=JC'" alt="Junior Crysto" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Junior Crysto</p>
-                </div>
-                <!-- Client 19 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-amber-500 transition-colors mb-3">
-                        <img src="Shanilka Fernando.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=SF'" alt="Shanilka Fernando" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Shanilka Fernando</p>
-                </div>
-                <!-- Client 20 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-cyan-500 transition-colors mb-3">
-                        <img src="Pop Punk.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=PP'" alt="Pop Punk" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Pop Punk</p>
-                </div>
-                <!-- Client 21 -->
-                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" aria-hidden="true">
-                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-pink-400 transition-colors mb-3">
-                        <img src="Shanika Arsecularatne.jpg" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=SA'" alt="Shanika Arsecularatne" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">Shanika Arsecularatne</p>
-                </div>
+            <div id="clients-marquee-track" class="animate-marquee flex items-center gap-10 md:gap-14">
+                <!-- Populated dynamically via JS for cleaner, DRY markup -->
             </div>
         </div>
     </section>
@@ -609,7 +324,7 @@
                 <!-- Project Playlist 1 -->
                 <div data-aos="fade-up" data-aos-delay="100" class="glass p-5 rounded-3xl border border-gray-800/80 hover:border-primary/50 transition-all duration-300 group">
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black/60 mb-5 shadow-lg">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWG_3hnyzBiCJNAWJ5btI2vL" title="Project Playlist 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWG_3hnyzBiCJNAWJ5btI2vL" title="Project Playlist 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <div class="flex items-center justify-between px-2">
                         <div>
@@ -625,7 +340,7 @@
                 <!-- Project Playlist 2 -->
                 <div data-aos="fade-up" data-aos-delay="200" class="glass p-5 rounded-3xl border border-gray-800/80 hover:border-secondary/50 transition-all duration-300 group">
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black/60 mb-5 shadow-lg">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWERPoz9S7cf0vtEGeNKFiMq" title="Project Playlist 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWERPoz9S7cf0vtEGeNKFiMq" title="Project Playlist 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <div class="flex items-center justify-between px-2">
                         <div>
@@ -641,7 +356,7 @@
                 <!-- Project Playlist 3 -->
                 <div data-aos="fade-up" data-aos-delay="300" class="glass p-5 rounded-3xl border border-gray-800/80 hover:border-blue-500/50 transition-all duration-300 group">
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black/60 mb-5 shadow-lg">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWGO10ZP0KOutzdgeA_s881h" title="Project Playlist 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWGO10ZP0KOutzdgeA_s881h" title="Project Playlist 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <div class="flex items-center justify-between px-2">
                         <div>
@@ -657,7 +372,7 @@
                 <!-- Project Playlist 4 -->
                 <div data-aos="fade-up" data-aos-delay="400" class="glass p-5 rounded-3xl border border-gray-800/80 hover:border-teal-500/50 transition-all duration-300 group">
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black/60 mb-5 shadow-lg">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWHLpk9NwbR3N9e4mu63nYJ_" title="Project Playlist 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/videoseries?list=PL7CTLGgVAAWHLpk9NwbR3N9e4mu63nYJ_" title="Project Playlist 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
                     </div>
                     <div class="flex items-center justify-between px-2">
                         <div>
@@ -667,66 +382,6 @@
                         <a href="https://youtube.com/playlist?list=PL7CTLGgVAAWHLpk9NwbR3N9e4mu63nYJ_&si=CMgmoo4-T1YvQGpV" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-red-600 transition-colors" title="Open in YouTube">
                             <i class="fab fa-youtube"></i>
                         </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Customer Feedbacks Section -->
-    <section id="feedbacks" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold mb-4">Client <span class="text-gradient">Testimonials</span></h2>
-                <p data-aos="fade-up" data-aos-delay="100" class="text-gray-400 max-w-2xl mx-auto">Success stories from clients who have experienced our services.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Feedback 1 -->
-                <div data-aos="fade-up" data-aos-delay="100" class="glass p-6 rounded-2xl relative">
-                    <i class="fas fa-quote-left text-4xl text-gray-700 absolute top-4 right-4"></i>
-                    <div class="flex items-center mb-4">
-                        <img src="https://i.pravatar.cc/150?img=11" alt="Client" class="w-12 h-12 rounded-full border-2 border-primary object-cover">
-                        <div class="ml-4">
-                            <h4 class="font-bold">Kasun Perera</h4>
-                            <p class="text-xs text-gray-400">CEO, TechLanka</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-300 text-sm leading-relaxed text-justify">"WEFORVIRAL completely transformed our business. Our sales increased by 200% within 3 months. Their marketing strategies are outstanding!"</p>
-                    <div class="mt-4 text-yellow-400 text-sm">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
-                </div>
-
-                <!-- Feedback 2 -->
-                <div data-aos="fade-up" data-aos-delay="200" class="glass p-6 rounded-2xl relative">
-                    <i class="fas fa-quote-left text-4xl text-gray-700 absolute top-4 right-4"></i>
-                    <div class="flex items-center mb-4">
-                        <img src="https://i.pravatar.cc/150?img=5" alt="Client" class="w-12 h-12 rounded-full border-2 border-secondary object-cover">
-                        <div class="ml-4">
-                            <h4 class="font-bold">Nishani Silva</h4>
-                            <p class="text-xs text-gray-400">Founder, Trendz Wear</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-300 text-sm leading-relaxed text-justify">"This team helped us tremendously to make our brand viral on TikTok and Instagram. Very friendly and professional service."</p>
-                    <div class="mt-4 text-yellow-400 text-sm">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
-                </div>
-
-                <!-- Feedback 3 -->
-                <div data-aos="fade-up" data-aos-delay="300" class="glass p-6 rounded-2xl relative">
-                    <i class="fas fa-quote-left text-4xl text-gray-700 absolute top-4 right-4"></i>
-                    <div class="flex items-center mb-4">
-                        <img src="https://i.pravatar.cc/150?img=8" alt="Client" class="w-12 h-12 rounded-full border-2 border-blue-500 object-cover">
-                        <div class="ml-4">
-                            <h4 class="font-bold">Saman Kumara</h4>
-                            <p class="text-xs text-gray-400">Manager, Cafe Ceylon</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-300 text-sm leading-relaxed text-justify">"One of the best agencies I've seen for video creation and Facebook Ads. They deliver on time and prioritize our ideas."</p>
-                    <div class="mt-4 text-yellow-400 text-sm">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
                     </div>
                 </div>
             </div>
@@ -743,40 +398,40 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                 <!-- Team Member 1 (Left) -->
-                <div data-aos="fade-up" data-aos-delay="100" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96">
-                    <img src="Kelum Madusanka.jpg" onerror="this.src='https://placehold.co/400x500/1f2937/ffffff?text=Kelum+Madusanka'" alt="Kelum Madusanka" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <div data-aos="fade-up" data-aos-delay="100" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96 border border-gray-800/80">
+                    <img src="Kelum Madusanka.jpg" onerror="this.src='https://placehold.co/400x500/1f2937/ffffff?text=Kelum+Madusanka'" alt="Kelum Madusanka" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-85 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                         <h3 class="text-xl font-bold text-white">Kelum Madusanka</h3>
                         <p class="text-secondary text-sm font-medium mb-3">CEO</p>
-                        <div class="flex space-x-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-secondary transition-colors"><i class="fab fa-linkedin-in text-sm"></i></a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-secondary transition-colors"><i class="fab fa-instagram text-sm"></i></a>
+                        <div class="flex space-x-3 opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://www.facebook.com/kelummadusanka123" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-secondary transition-colors"><i class="fab fa-facebook-f text-sm"></i></a>
+                            <a href="https://www.instagram.com/kelum_madusanka_" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-secondary transition-colors"><i class="fab fa-instagram text-sm"></i></a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Team Member 2 (Center) -->
-                <div data-aos="fade-up" data-aos-delay="200" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96">
-                    <img src="Chamara Sala.jpg" onerror="this.src='https://placehold.co/400x500/1f2937/ffffff?text=Chamara+Sala'" alt="Chamara Sala" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <div data-aos="fade-up" data-aos-delay="200" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96 border border-gray-800/80">
+                    <img src="Chamara Sala.jpg" onerror="this.src='https://placehold.co/400x500/1f2937/ffffff?text=Chamara+Sala'" alt="Chamara Sala" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-85 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                         <h3 class="text-xl font-bold text-white">Chamara Sala</h3>
                         <p class="text-primary text-sm font-medium mb-3">Manager</p>
-                        <div class="flex space-x-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-primary transition-colors"><i class="fab fa-linkedin-in text-sm"></i></a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-primary transition-colors"><i class="fab fa-twitter text-sm"></i></a>
+                        <div class="flex space-x-3 opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://www.facebook.com/chamarasala.lk" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-primary transition-colors"><i class="fab fa-facebook-f text-sm"></i></a>
+                            <a href="https://www.instagram.com/chamara_sala/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-primary transition-colors"><i class="fab fa-instagram text-sm"></i></a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Team Member 3 (Right) -->
-                <div data-aos="fade-up" data-aos-delay="300" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96">
-                    <img src="Sandaru Sadewa.jpg" onerror="this.src='https://placehold.co/400x500/1f2937/ffffff?text=Sandaru+Sadewa'" alt="Sandaru Sadewa" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <div data-aos="fade-up" data-aos-delay="300" class="group relative rounded-3xl overflow-hidden cursor-pointer h-96 border border-gray-800/80">
+                    <img src="Sandaru Sadewa.jpg" onerror="this.src='https://placehold.co/400x500/1f2937/ffffff?text=Sandaru+Sadewa'" alt="Sandaru Sadewa" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-85 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                         <h3 class="text-xl font-bold text-white">Sandaru Sadewa</h3>
-                        <p class="text-blue-400 text-sm font-medium mb-3">Digital Media Strategist</p>
-                        <div class="flex space-x-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-blue-500 transition-colors"><i class="fab fa-tiktok text-sm"></i></a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-blue-500 transition-colors"><i class="fab fa-instagram text-sm"></i></a>
+                        <p class="text-blue-400 text-sm font-medium mb-3">Strategist</p>
+                        <div class="flex space-x-3 opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="#contact" aria-label="TikTok" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-blue-500 transition-colors"><i class="fab fa-tiktok text-sm"></i></a>
+                            <a href="#contact" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-blue-500 transition-colors"><i class="fab fa-instagram text-sm"></i></a>
                         </div>
                     </div>
                 </div>
@@ -787,7 +442,7 @@
     <!-- Contact Us Section -->
     <section id="contact" class="py-24 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row gap-16 bg-darkCard/40 rounded-3xl p-8 border border-gray-800 backdrop-blur-md">
+            <div class="flex flex-col lg:flex-row gap-16 bg-darkCard/40 rounded-3xl p-8 md:p-12 border border-gray-800 backdrop-blur-md">
                 
                 <!-- Contact Info -->
                 <div class="w-full lg:w-5/12" data-aos="fade-right">
@@ -810,7 +465,7 @@
                             </div>
                             <div>
                                 <h4 class="text-lg font-bold">Email</h4>
-                                <p class="text-gray-400 text-sm">hi@weforviral.com</p>
+                                <a href="mailto:weforviral@gmail.com" class="text-gray-400 hover:text-white text-sm transition-colors">weforviral@gmail.com</a>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
@@ -819,7 +474,7 @@
                             </div>
                             <div>
                                 <h4 class="text-lg font-bold">Phone Number</h4>
-                                <p class="text-gray-400 text-sm">0767404502</p>
+                                <a href="tel:0767404502" class="text-gray-400 hover:text-white text-sm transition-colors">076 740 4502</a>
                             </div>
                         </div>
                     </div>
@@ -830,21 +485,34 @@
                     <form id="contactForm" class="space-y-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-2">Your Name</label>
-                                <input type="text" required class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Kasun Perera">
+                                <label for="senderName" class="block text-sm font-medium text-gray-400 mb-2">Your Name</label>
+                                <input id="senderName" type="text" required class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Kasun Perera">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-2">Phone Number</label>
-                                <input type="tel" required class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="07X XXX XXXX">
+                                <label for="senderPhone" class="block text-sm font-medium text-gray-400 mb-2">Phone Number</label>
+                                <input id="senderPhone" type="tel" required class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="07X XXX XXXX">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="senderEmail" class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
+                                <input id="senderEmail" type="email" class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="example@email.com">
+                            </div>
+                            <div>
+                                <label for="serviceType" class="block text-sm font-medium text-gray-400 mb-2">Service Interested In</label>
+                                <select id="serviceType" class="w-full bg-black/70 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                                    <option value="Social Media Management">Social Media Management</option>
+                                    <option value="Content & Video Creation">Content & Video Creation</option>
+                                    <option value="Paid Advertising (Ads)">Paid Advertising (Ads)</option>
+                                    <option value="Songs Promotion">Songs Promotion</option>
+                                    <option value="Political & PR Campaigns">Political & PR Campaigns</option>
+                                    <option value="Events Promotion">Events Promotion</option>
+                                </select>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
-                            <input type="email" class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="example@email.com">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
-                            <textarea rows="4" required class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Write your requirement here..."></textarea>
+                            <label for="senderMessage" class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                            <textarea id="senderMessage" rows="4" required class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Write your requirement here..."></textarea>
                         </div>
                         <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg btn-hover-effect">
                             Send Message
@@ -871,10 +539,10 @@
             </div>
             
             <div class="flex gap-4">
-                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-secondary transition-colors text-white"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-blue-500 transition-colors text-white"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gray-800 transition-colors text-white"><i class="fab fa-tiktok"></i></a>
+                <a href="#contact" aria-label="Facebook" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-facebook-f"></i></a>
+                <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-secondary transition-colors text-white"><i class="fab fa-instagram"></i></a>
+                <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-blue-500 transition-colors text-white"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#contact" aria-label="TikTok" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gray-800 transition-colors text-white"><i class="fab fa-tiktok"></i></a>
             </div>
         </div>
     </footer>
@@ -882,52 +550,110 @@
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // AOS Animation Initialize
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 100,
-        });
+        // Client roster data for clean rendering & seamless infinite marquee duplication
+        const clients = [
+            { name: "Chanuka Mora", img: "Chanuka Mora.jpg", initials: "CM", border: "group-hover:border-primary" },
+            { name: "Dimi3", img: "Dimi3.jpg", initials: "D3", border: "group-hover:border-secondary" },
+            { name: "Dinesh Gamage", img: "Dinesh Gamage.jpg", initials: "DG", border: "group-hover:border-blue-500" },
+            { name: "Hot Chocolate", img: "HotChocolate.jpg", initials: "HC", border: "group-hover:border-green-500" },
+            { name: "Praveen G", img: "PraveenG.jpg", initials: "PG", border: "group-hover:border-yellow-500" },
+            { name: "Ravi Royster", img: "RaviRoyster.jpg", initials: "RR", border: "group-hover:border-purple-500" },
+            { name: "Yaka Crew", img: "YakaCrew.jpg", initials: "YC", border: "group-hover:border-red-500" },
+            { name: "Vinuja Tharuksha", img: "Vinuja Tharuksha.jpg", initials: "VT", border: "group-hover:border-primary" },
+            { name: "Tehan Perera", img: "Tehan Perera.jpg", initials: "TP", border: "group-hover:border-secondary" },
+            { name: "Nilan Hettiarachchi", img: "Nilan Hettiarachchi.jpg", initials: "NH", border: "group-hover:border-blue-500" },
+            { name: "Nisala Kavinda", img: "Nisala Kavinda.jpg", initials: "NK", border: "group-hover:border-green-500" },
+            { name: "Nadeemal Perera", img: "Nadeemal Perera.jpg", initials: "NP", border: "group-hover:border-yellow-500" },
+            { name: "Falan Andrea", img: "Falan Andrea.jpg", initials: "FA", border: "group-hover:border-pink-500" },
+            { name: "Mihindu Ariyarathne", img: "Mihindu Ariyarathne.jpg", initials: "MA", border: "group-hover:border-purple-500" },
+            { name: "Surenie", img: "Surenie.png", initials: "SU", border: "group-hover:border-rose-500" },
+            { name: "Romesh Sugathapala", img: "Romesh Sugathapala.png", initials: "RS", border: "group-hover:border-teal-500" },
+            { name: "Pasan Liyanage", img: "Pasan Liyanage.jpg", initials: "PL", border: "group-hover:border-indigo-500" },
+            { name: "Junior Crysto", img: "Junior Crysto.jpg", initials: "JC", border: "group-hover:border-blue-400" },
+            { name: "Shanilka Fernando", img: "Shanilka Fernando.jpg", initials: "SF", border: "group-hover:border-amber-500" },
+            { name: "Pop Punk", img: "Pop Punk.jpg", initials: "PP", border: "group-hover:border-cyan-500" },
+            { name: "Shanika Arsecularatne", img: "Shanika Arsecularatne.jpg", initials: "SA", border: "group-hover:border-pink-400" }
+        ];
 
-        // Navbar Scroll Effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-lg', 'bg-black/80');
-                navbar.classList.remove('glass');
-            } else {
-                navbar.classList.remove('shadow-lg', 'bg-black/80');
-                navbar.classList.add('glass');
+        function populateClientsMarquee() {
+            const track = document.getElementById('clients-marquee-track');
+            if (!track) return;
+
+            const buildItems = (isDuplicate = false) => clients.map(client => `
+                <div class="flex flex-col items-center group cursor-pointer w-28 flex-shrink-0" ${isDuplicate ? 'aria-hidden="true"' : ''}>
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-gray-700 ${client.border} transition-colors mb-3">
+                        <img src="${client.img}" onerror="this.src='https://placehold.co/150x150/1f2937/ffffff?text=${client.initials}'" alt="${client.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <p class="font-semibold text-sm text-gray-300 group-hover:text-white transition-colors text-center">${client.name}</p>
+                </div>
+            `).join('');
+
+            // Render two full copies for a seamless infinite loop
+            track.innerHTML = buildItems(false) + buildItems(true);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateClientsMarquee();
+
+            // AOS Animation Initialize
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    once: true,
+                    offset: 100,
+                });
             }
-        });
 
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu on link click
-        const mobileLinks = mobileMenu.querySelectorAll('a');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg', 'bg-black/85');
+                    navbar.classList.remove('glass');
+                } else {
+                    navbar.classList.remove('shadow-lg', 'bg-black/85');
+                    navbar.classList.add('glass');
+                }
             });
-        });
 
-        // Contact Form Submission
-        const contactForm = document.getElementById('contactForm');
-        const successMessage = document.getElementById('successMessage');
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuIcon.classList.toggle('fa-bars', isHidden);
+                mobileMenuIcon.classList.toggle('fa-times', !isHidden);
+            });
 
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            successMessage.classList.remove('hidden');
-            contactForm.reset();
-            setTimeout(() => {
-                successMessage.classList.add('hidden');
-            }, 5000);
+            // Close mobile menu on link click
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.classList.add('fa-bars');
+                    mobileMenuIcon.classList.remove('fa-times');
+                });
+            });
+
+            // Contact Form Submission
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('senderName').value.trim();
+                const service = document.getElementById('serviceType').value;
+
+                successMessage.innerHTML = `<i class="fas fa-check-circle mr-2"></i> Thank you, <strong>${name}</strong>! Your inquiry regarding <strong>${service}</strong> has been received. We will contact you shortly.`;
+                successMessage.classList.remove('hidden');
+                contactForm.reset();
+
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 6000);
+            });
         });
     </script>
 </body>
